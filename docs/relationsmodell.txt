@@ -1,0 +1,51 @@
+RELATIONSMODELL – Webshop
+
+Schema: webshop
+
+1)  brand
+
+-   brand_id (PK)
+-   name (UNIQUE, NOT NULL)
+
+2)  product
+
+-   product_id (PK)
+-   brand_id (FK -> brand.brand_id, NOT NULL)
+-   name (NOT NULL)
+-   color (NOT NULL)
+-   size (NOT NULL, CHECK > 0)
+-   price (NOT NULL, CHECK >= 0)
+-   stock_qty (NOT NULL, CHECK >= 0)
+
+3)  category
+
+-   category_id (PK)
+-   name (UNIQUE, NOT NULL)
+
+4)  product_category (M:N mellan product och category)
+
+-   product_id (PK, FK -> product.product_id)
+-   category_id (PK, FK -> category.category_id)
+
+5)  customer
+
+-   customer_id (PK)
+-   first_name (NOT NULL)
+-   last_name (NOT NULL)
+-   email (UNIQUE, NOT NULL)
+-   city (NOT NULL)
+-   password (NOT NULL)
+
+6)  order_header
+
+-   order_id (PK)
+-   customer_id (FK -> customer.customer_id, NOT NULL)
+-   order_date (NOT NULL)
+-   status (ENUM(‘AKTIV’,‘BETALD’), NOT NULL)
+
+7)  order_item
+
+-   order_id (PK, FK -> order_header.order_id)
+-   product_id (PK, FK -> product.product_id)
+-   quantity (NOT NULL, CHECK > 0)
+-   unit_price (NOT NULL, CHECK >= 0)
